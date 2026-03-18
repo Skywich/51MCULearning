@@ -1,0 +1,5 @@
+".\Objects\main.obj",
+".\Objects\74hc595d.obj",
+".\Objects\DELAY.obj" 
+TO ".\Objects\project" 
+PRINT(".\Listings\project.m51") RAMSIZE(256) 
