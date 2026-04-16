@@ -1,0 +1,8 @@
+".\Objects\key.obj",
+".\Objects\smg.obj",
+".\Objects\iic.obj",
+".\Objects\at24c02.obj",
+".\Objects\main.obj",
+".\Objects\DELAY.obj" 
+TO ".\Objects\project" 
+PRINT(".\Listings\project.m51") RAMSIZE(256) 

@@ -1,0 +1,72 @@
+C51 COMPILER V9.60.7.0   AT24C02                                                           04/16/2026 23:26:12 PAGE 1   
+
+
+C51 COMPILER V9.60.7.0, COMPILATION OF MODULE AT24C02
+OBJECT MODULE PLACED IN .\Objects\at24c02.obj
+COMPILER INVOKED BY: D:\KeilC51\C51\BIN\C51.EXE at24c02.c OPTIMIZE(8,SPEED) BROWSE INCDIR(.\App;.\Public;.\User) DEBUG O
+                    -BJECTEXTEND PRINT(.\Listings\at24c02.lst) OBJECT(.\Objects\at24c02.obj)
+
+line level    source
+
+   1          #include "AT24C02.H"
+   2          #include "iic.h"
+   3          
+   4          /*
+   5          *name:at24c02_write_1_byte
+   6          *fuction:write 1 dat to at24c02
+   7          *input_value:address: address of dat in at24c02; dat
+   8          *return_value:void
+   9          */
+  10          void at24c02_write_1_byte(unsigned char address, unsigned char dat)
+  11          {
+  12   1          iic_start();
+  13   1          iic_write_byte(0xA0); //address of at24c02 eeprom
+  14   1          iic_wait_ack();
+  15   1          iic_write_byte(address);//address of dat
+  16   1          iic_wait_ack();
+  17   1          iic_write_byte(dat); //transmit dat
+  18   1          iic_wait_ack();
+  19   1          iic_stop();
+  20   1          Delay1ms(10);
+  21   1      }
+  22          
+  23          
+  24          /*
+  25          *name:at24c02_read_1_byte
+  26          *fuction:read 1 dat from at24c02
+  27          *input_value:address: address starting to read in at24c02
+  28          *return_value:dat: dat just read
+  29          */
+  30          unsigned char at24c02_read_1_byte(unsigned char address)
+  31          {
+  32   1          unsigned char dat=0;
+  33   1          
+  34   1          iic_start();
+  35   1          iic_write_byte(0xA0);//address of at24c02 mode write
+  36   1          iic_wait_ack();
+  37   1          iic_write_byte(address);//address of dat to read
+  38   1          iic_wait_ack();
+  39   1          iic_start();
+  40   1          iic_write_byte(0xA1);//at24c02 mode read
+  41   1          iic_wait_ack();
+  42   1          dat = iic_read_byte(0);
+  43   1          iic_stop();
+  44   1          
+  45   1          return dat;
+  46   1      }
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =     89    ----
+   CONSTANT SIZE    =   ----    ----
+   XDATA SIZE       =   ----    ----
+   PDATA SIZE       =   ----    ----
+   DATA SIZE        =   ----       4
+C51 COMPILER V9.60.7.0   AT24C02                                                           04/16/2026 23:26:12 PAGE 2   
+
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =   ----    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)

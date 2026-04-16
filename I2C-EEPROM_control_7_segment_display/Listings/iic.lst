@@ -1,0 +1,182 @@
+C51 COMPILER V9.60.7.0   IIC                                                               04/16/2026 23:25:57 PAGE 1   
+
+
+C51 COMPILER V9.60.7.0, COMPILATION OF MODULE IIC
+OBJECT MODULE PLACED IN .\Objects\iic.obj
+COMPILER INVOKED BY: D:\KeilC51\C51\BIN\C51.EXE iic.c OPTIMIZE(8,SPEED) BROWSE INCDIR(.\App;.\Public;.\User) DEBUG OBJEC
+                    -TEXTEND PRINT(.\Listings\iic.lst) OBJECT(.\Objects\iic.obj)
+
+line level    source
+
+   1          #include "iic.h"
+   2          
+   3          
+   4          /*
+   5          *name:START
+   6          *fuction:start iic signal transmit
+   7          *input_value:void
+   8          *return_value:void
+   9          */
+  10          void iic_start()
+  11          {
+  12   1          IIC_SCL = 1;
+  13   1          IIC_SDA = 1;
+  14   1          Delay10us(1);
+  15   1          IIC_SDA = 0;
+  16   1          Delay10us(1);
+  17   1          IIC_SCL = 0;
+  18   1      }
+  19          
+  20          /*
+  21          *name:iic_stop
+  22          *fuction:stop iic signal trasmit
+  23          *input_value:void
+  24          *return_value:void
+  25          */
+  26          void iic_stop()
+  27          {
+  28   1          IIC_SCL = 1;
+  29   1          IIC_SDA = 0;
+  30   1          Delay10us(1);
+  31   1          IIC_SDA = 1;
+  32   1          Delay10us(1);
+  33   1      }
+  34          
+  35          
+  36          /*
+  37          *name:iic_ack
+  38          *fuction:acknowledge after 1 byte received
+  39          *input_value:void
+  40          *return_value:void
+  41          */
+  42          void iic_ack()
+  43          {
+  44   1          IIC_SCL = 0;
+  45   1          IIC_SDA =0;
+  46   1          Delay10us(1);
+  47   1          IIC_SCL = 1;
+  48   1          Delay10us(1);
+  49   1          IIC_SCL = 0;
+  50   1      }
+  51          
+  52          /*
+  53          *name:iic_nack
+  54          *fuction:not acknowledge after 1 byte received
+C51 COMPILER V9.60.7.0   IIC                                                               04/16/2026 23:25:57 PAGE 2   
+
+  55          *input_value:void
+  56          *return_value:void
+  57          */
+  58          void iic_nack()
+  59          {
+  60   1          IIC_SCL = 0;
+  61   1          IIC_SDA = 1;
+  62   1          Delay10us(1);
+  63   1          IIC_SCL = 1 ;
+  64   1          Delay10us(1);
+  65   1          IIC_SCL = 0;
+  66   1      }
+  67          
+  68          /*
+  69          *name:iic_wait_ack
+  70          *fuction:wait for acknowledge
+  71          *input_value:void
+  72          *return_value:1 for ack, 0 for nack 
+  73          */
+  74          unsigned char iic_wait_ack()
+  75          {
+  76   1          unsigned char time_temp = 0;
+  77   1          IIC_SCL = 1;
+  78   1          Delay10us(1);
+  79   1          while(IIC_SDA)
+  80   1          {
+  81   2              time_temp++;
+  82   2              if(time_temp>100)
+  83   2              {
+  84   3                  iic_stop();
+  85   3                  return 0;
+  86   3              }
+  87   2          }
+  88   1          IIC_SCL = 0;
+  89   1          return 1;
+  90   1      }
+  91          
+  92          
+  93          /*
+  94          *name:iic_write_byte
+  95          *fuction:transmit 1 byte of dat
+  96          *input_value:dat :the dat to transmit
+  97          *return_value:void
+  98          */
+  99          void iic_write_byte(unsigned char dat)
+ 100          {
+ 101   1          unsigned char i=0;
+ 102   1          IIC_SCL = 0;
+ 103   1          for(i=0;i<8;i++)
+ 104   1          {
+ 105   2              if((dat&80)>0)
+ 106   2              {
+ 107   3                  IIC_SDA = 1;
+ 108   3              }
+ 109   2              else
+ 110   2              {
+ 111   3                  IIC_SDA = 0;
+ 112   3              }
+ 113   2              dat<<=1;
+ 114   2              Delay10us(1);
+ 115   2              IIC_SCL = 1;
+ 116   2              Delay10us(1);
+C51 COMPILER V9.60.7.0   IIC                                                               04/16/2026 23:25:57 PAGE 3   
+
+ 117   2              IIC_SCL = 0;
+ 118   2              Delay10us(1);
+ 119   2          }
+ 120   1      }
+ 121          
+ 122          
+ 123          /*
+ 124          *name:iic_read_byte
+ 125          *fuction:read 1 byte of dat
+ 126          *input_value:ifack :1 for ack, 0 for nack
+ 127          *return_value:received dat
+ 128          */
+ 129          unsigned char iic_read_byte(unsigned char ifack)
+ 130          {
+ 131   1          unsigned char i=0, receive =0;
+ 132   1          
+ 133   1          for(i=0;i<8;i++)
+ 134   1          {
+ 135   2              IIC_SCL = 0;
+ 136   2              Delay10us(1);
+ 137   2              IIC_SCL = 1;
+ 138   2              receive<<=1;
+ 139   2              if (IIC_SDA)
+ 140   2              {
+ 141   3                  receive++;
+ 142   3              }
+ 143   2              Delay10us(1);
+ 144   2          }
+ 145   1          if(!ifack)
+ 146   1          {
+ 147   2              iic_nack();
+ 148   2          }
+ 149   1          else
+ 150   1          {
+ 151   2              iic_ack();
+ 152   2          }
+ 153   1          return receive;
+ 154   1      }
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =    250    ----
+   CONSTANT SIZE    =   ----    ----
+   XDATA SIZE       =   ----    ----
+   PDATA SIZE       =   ----    ----
+   DATA SIZE        =   ----       6
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =   ----    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)

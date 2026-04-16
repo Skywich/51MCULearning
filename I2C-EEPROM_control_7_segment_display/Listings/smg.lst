@@ -1,0 +1,59 @@
+C51 COMPILER V9.60.7.0   SMG                                                               04/14/2026 21:49:54 PAGE 1   
+
+
+C51 COMPILER V9.60.7.0, COMPILATION OF MODULE SMG
+OBJECT MODULE PLACED IN .\Objects\smg.obj
+COMPILER INVOKED BY: D:\KeilC51\C51\BIN\C51.EXE smg.c OPTIMIZE(8,SPEED) BROWSE INCDIR(.\App;.\Public;.\User) DEBUG OBJEC
+                    -TEXTEND PRINT(.\Listings\smg.lst) OBJECT(.\Objects\smg.obj)
+
+line level    source
+
+   1          #include "smg.h"
+   2          
+   3          //0~9 segment code 
+   4          unsigned char smg_code[10]={0x3f,0x06,0x5b,0x4f,0x66,0x6d,0x7d,0x07,0x7f,0x6f};
+   5          
+   6          void smg_display(unsigned char position_start_temp,unsigned char position_end_temp,unsigned char dat[])
+   7          {
+   8   1          unsigned char i=0 ;
+   9   1          unsigned char position_start = position_start_temp - 1;
+  10   1          unsigned char position_end = position_end_temp -1 ;
+  11   1          
+  12   1          
+  13   1          for (i=position_start;i<=position_end;i++)
+  14   1          {
+  15   2              //digit selection
+  16   2              switch(i)
+  17   2              {
+  18   3                  case 7: C_138=0;B_138=0;A_138=0;break;
+  19   3                  case 6: C_138=0;B_138=0;A_138=1;break;
+  20   3                  case 5: C_138=0;B_138=1;A_138=0;break;
+  21   3                  case 4: C_138=0;B_138=1;A_138=1;break;
+  22   3                  case 3: C_138=1;B_138=0;A_138=0;break;
+  23   3                  case 2: C_138=1;B_138=0;A_138=1;break;
+  24   3                  case 1: C_138=1;B_138=1;A_138=0;break;
+  25   3                  case 0: C_138=1;B_138=1;A_138=1;break;
+  26   3              }
+  27   2              //segment selection
+  28   2              smg_a_dp_port = smg_code[dat[i-position_start]];
+  29   2              Delay10us(100);
+  30   2              smg_a_dp_port = 0 ; //digit blanking
+  31   2          }
+  32   1          
+  33   1          
+  34   1          
+  35   1      }
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =    158    ----
+   CONSTANT SIZE    =   ----    ----
+   XDATA SIZE       =   ----    ----
+   PDATA SIZE       =   ----    ----
+   DATA SIZE        =     10       6
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =   ----    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)

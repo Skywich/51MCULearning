@@ -1,0 +1,121 @@
+BL51 BANKED LINKER/LOCATER V6.22.4.0                                                    04/10/2026  22:38:41  PAGE 1
+
+
+BL51 BANKED LINKER/LOCATER V6.22.4.0, INVOKED BY:
+D:\KEILC51\C51\BIN\BL51.EXE .\Objects\main.obj TO .\Objects\external_interrupt_control_LED PRINT (.\Listings\external_in
+>> terrupt_control_LED.m51) RAMSIZE (256)
+
+
+MEMORY MODEL: SMALL
+
+
+INPUT MODULES INCLUDED:
+  .\Objects\main.obj (MAIN)
+  D:\KEILC51\C51\LIB\C51S.LIB (?C_STARTUP)
+
+
+LINK MAP OF MODULE:  .\Objects\external_interrupt_control_LED (MAIN)
+
+
+            TYPE    BASE      LENGTH    RELOCATION   SEGMENT NAME
+            -----------------------------------------------------
+
+            * * * * * * *   D A T A   M E M O R Y   * * * * * * *
+            REG     0000H     0008H     ABSOLUTE     "REG BANK 0"
+            IDATA   0008H     0001H     UNIT         ?STACK
+
+            * * * * * * *   C O D E   M E M O R Y   * * * * * * *
+            CODE    0000H     0003H     ABSOLUTE     
+            CODE    0003H     0003H     ABSOLUTE     
+            CODE    0006H     0018H     UNIT         ?PR?EXTI0?MAIN
+            CODE    001EH     000CH     UNIT         ?C_C51STARTUP
+            CODE    002AH     000AH     UNIT         ?PR?DELAY1MS?MAIN
+            CODE    0034H     0007H     UNIT         ?PR?EXTI0_INIT?MAIN
+            CODE    003BH     0007H     UNIT         ?PR?MAIN?MAIN
+
+
+
+OVERLAY MAP OF MODULE:   .\Objects\external_interrupt_control_LED (MAIN)
+
+
+SEGMENT
+  +--> CALLED SEGMENT
+---------------------
+?PR?EXTI0?MAIN
+  +--> ?PR?DELAY1MS?MAIN
+
+*** NEW ROOT ***************************************************
+
+?C_C51STARTUP
+  +--> ?PR?MAIN?MAIN
+
+?PR?MAIN?MAIN
+  +--> ?PR?EXTI0_INIT?MAIN
+
+
+
+SYMBOL TABLE OF MODULE:  .\Objects\external_interrupt_control_LED (MAIN)
+
+  VALUE           TYPE          NAME
+  ----------------------------------
+
+BL51 BANKED LINKER/LOCATER V6.22.4.0                                                  04/10/2026  22:38:41  PAGE 2
+
+
+  -------         MODULE        MAIN
+  C:0000H         SYMBOL        _ICE_DUMMY_
+  D:00A0H         PUBLIC        P2
+  C:0034H         PUBLIC        exti0_init
+  C:002AH         PUBLIC        Delay1ms
+  B:00A0H.0       PUBLIC        LED0
+  B:00A8H.7       PUBLIC        EA
+  B:00B0H.2       PUBLIC        P3_2
+  C:003BH         PUBLIC        main
+  B:00A8H.0       PUBLIC        EX0
+  B:0088H.0       PUBLIC        IT0
+  C:0006H         PUBLIC        exti0
+  -------         PROC          DELAY1MS
+  -------         DO            
+  D:0007H         SYMBOL        i
+  D:0006H         SYMBOL        j
+  -------         ENDDO         
+  C:002AH         LINE#         8
+  C:002AH         LINE#         9
+  C:002AH         LINE#         12
+  C:002BH         LINE#         13
+  C:002DH         LINE#         14
+  C:002FH         LINE#         16
+  C:002FH         LINE#         17
+  C:0031H         LINE#         18
+  C:0033H         LINE#         19
+  -------         ENDPROC       DELAY1MS
+  -------         PROC          EXTI0_INIT
+  C:0034H         LINE#         22
+  C:0034H         LINE#         23
+  C:0034H         LINE#         24
+  C:0036H         LINE#         25
+  C:0038H         LINE#         26
+  C:003AH         LINE#         27
+  -------         ENDPROC       EXTI0_INIT
+  -------         PROC          MAIN
+  C:003BH         LINE#         30
+  C:003BH         LINE#         31
+  C:003BH         LINE#         32
+  C:003DH         LINE#         33
+  C:0040H         LINE#         34
+  C:0040H         LINE#         35
+  C:0040H         LINE#         37
+  -------         ENDPROC       MAIN
+  -------         PROC          EXTI0
+  C:0006H         LINE#         40
+  C:000FH         LINE#         42
+  C:0012H         LINE#         43
+  C:0015H         LINE#         44
+  C:0015H         LINE#         45
+  C:0017H         LINE#         46
+  C:0017H         LINE#         47
+  -------         ENDPROC       EXTI0
+  -------         ENDMOD        MAIN
+
+Program Size: data=9.0 xdata=0 code=66
+LINK/LOCATE RUN COMPLETE.  0 WARNING(S),  0 ERROR(S)
