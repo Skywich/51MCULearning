@@ -3,10 +3,17 @@
 //0~9 segment code 
 unsigned char smg_code[10]={0x3f,0x06,0x5b,0x4f,0x66,0x6d,0x7d,0x07,0x7f,0x6f};
 
-void smg_display(unsigned char position_start_temp,unsigned char position_end_temp,unsigned char dat[])
+
+/*
+*name:smg_display
+*fuction:display number (0~255)
+*input_value:end_position(3~8) dat
+*return_value:void
+*/
+void smg_display(unsigned char position_end_temp,unsigned char dat[])
 {
     unsigned char i=0 ;
-    unsigned char position_start = position_start_temp - 1;
+    unsigned char position_start = position_end_temp - 3;
     unsigned char position_end = position_end_temp -1 ;
     
     

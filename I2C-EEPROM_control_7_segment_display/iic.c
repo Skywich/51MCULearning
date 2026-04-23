@@ -9,12 +9,14 @@
 */
 void iic_start()
 {
+    IIC_SDA = 1;//如果把该条语句放在SCL后面，第二次读写会出现问题
+    Delay10us(1); 
     IIC_SCL = 1;
-    IIC_SDA = 1;
     Delay10us(1);
-    IIC_SDA = 0;
+    IIC_SDA=0;
     Delay10us(1);
     IIC_SCL = 0;
+    Delay10us(1);
 }
 
 /*
@@ -25,11 +27,13 @@ void iic_start()
 */
 void iic_stop()
 {
+    IIC_SDA=0;
+    Delay10us(1);
     IIC_SCL = 1;
-    IIC_SDA = 0;
     Delay10us(1);
     IIC_SDA = 1;
     Delay10us(1);
+
 }
 
 
@@ -69,7 +73,7 @@ void iic_nack()
 *name:iic_wait_ack
 *fuction:wait for acknowledge
 *input_value:void
-*return_value:1 for ack, 0 for nack 
+*return_value:0 for ack, 1 for nack 
 */
 unsigned char iic_wait_ack()
 {
@@ -82,11 +86,11 @@ unsigned char iic_wait_ack()
         if(time_temp>100)
         {
             iic_stop();
-            return 0;
+            return 1;
         }
     }
     IIC_SCL = 0;
-    return 1;
+    return 0;
 }
 
 
@@ -102,7 +106,7 @@ void iic_write_byte(unsigned char dat)
     IIC_SCL = 0;
     for(i=0;i<8;i++)
     {
-        if((dat&80)>0)
+        if((dat&0x80)>0)
         {
             IIC_SDA = 1;
         }
